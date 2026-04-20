@@ -1,0 +1,11 @@
+name: LibPostal
+metadata:
+  keywords:
+    - libpostal
+    - address-parsing
+    - address-normalization
+    - jni
+    - native
+    - geocoding
+  categories:
+    - "miscellaneous"

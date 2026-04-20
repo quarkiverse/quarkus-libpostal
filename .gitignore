@@ -1,0 +1,123 @@
+# -----------------------------------------------------------------------------
+# Maven / build output
+# -----------------------------------------------------------------------------
+target/
+build/
+*.jar
+*.war
+*.ear
+*.nar
+*.class
+dependency-reduced-pom.xml
+release.properties
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# -----------------------------------------------------------------------------
+# Quarkus
+# -----------------------------------------------------------------------------
+.quarkus/
+quarkus.log
+
+# -----------------------------------------------------------------------------
+# Native build (CMake) artifacts
+# -----------------------------------------------------------------------------
+cmake-build/
+cmake-build-*/
+CMakeCache.txt
+CMakeFiles/
+CMakeScripts/
+cmake_install.cmake
+Makefile
+*.o
+*.obj
+
+# JNI bridge build artifacts are gitignored at the source; platform-specific
+# compiled .dylib/.so/.dll files checked into
+# runtime/src/main/resources/io/quarkiverse/libpostal/native/
+# should still be committed — they are not ignored here.
+
+# -----------------------------------------------------------------------------
+# IntelliJ IDEA
+# -----------------------------------------------------------------------------
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# -----------------------------------------------------------------------------
+# Eclipse
+# -----------------------------------------------------------------------------
+.project
+.classpath
+.settings/
+.metadata/
+.factorypath
+.apt_generated/
+.springBeans
+.recommenders/
+.sts4-cache/
+bin/
+
+# -----------------------------------------------------------------------------
+# VS Code
+# -----------------------------------------------------------------------------
+.vscode/
+*.code-workspace
+
+# -----------------------------------------------------------------------------
+# NetBeans
+# -----------------------------------------------------------------------------
+nbproject/
+nbactions.xml
+nb-configuration.xml
+
+# -----------------------------------------------------------------------------
+# macOS
+# -----------------------------------------------------------------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+Icon?
+
+# -----------------------------------------------------------------------------
+# Windows
+# -----------------------------------------------------------------------------
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# -----------------------------------------------------------------------------
+# Linux
+# -----------------------------------------------------------------------------
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+
+# -----------------------------------------------------------------------------
+# Logs / temp
+# -----------------------------------------------------------------------------
+*.log
+*.tmp
+*.swp
+*.swo
+hs_err_pid*.log
+replay_pid*.log
+
+# -----------------------------------------------------------------------------
+# Local environment / secrets
+# -----------------------------------------------------------------------------
+.env
+.env.local
+.envrc

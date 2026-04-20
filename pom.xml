@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>io.quarkiverse</groupId>
+        <artifactId>quarkiverse-parent</artifactId>
+        <version>20</version>
+    </parent>
+
+    <groupId>io.quarkiverse.libpostal</groupId>
+    <artifactId>quarkus-libpostal-parent</artifactId>
+    <version>1.1.4</version>
+    <packaging>pom</packaging>
+
+    <name>Quarkus LibPostal - Parent</name>
+    <description>Quarkus extension for libpostal address parsing and normalization via JNI</description>
+    <url>https://github.com/quarkiverse/quarkus-libpostal</url>
+
+    <organization>
+        <name>io.quarkiverse.libpostal</name>
+        <url>https://github.com/quarkiverse/quarkus-libpostal</url>
+    </organization>
+
+    <issueManagement>
+        <system>GitHub</system>
+        <url>https://github.com/quarkiverse/quarkus-libpostal/issues</url>
+    </issueManagement>
+
+    <licenses>
+        <license>
+            <name>Apache License 2.0</name>
+            <url>https://github.com/quarkiverse/quarkus-libpostal/blob/main/LICENSE</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+
+    <developers>
+        <developer>
+            <id>dnebinger</id>
+            <name>David Nebinger</name>
+            <email>dnebinger@gmail.com</email>
+        </developer>
+    </developers>
+
+    <scm>
+        <connection>scm:git:https://github.com/quarkiverse/quarkus-libpostal</connection>
+        <developerConnection>scm:git:https://github.com/quarkiverse/quarkus-libpostal</developerConnection>
+        <url>https://github.com/quarkiverse/quarkus-libpostal</url>
+        <tag>HEAD</tag>
+    </scm>
+
+    <modules>
+        <module>runtime</module>
+        <module>deployment</module>
+        <module>quarkus-libpostal-rest</module>
+    </modules>
+
+    <properties>
+        <maven.compiler.release>21</maven.compiler.release>
+        <quarkus.version>3.17.8</quarkus.version>
+        <failsafe-plugin.version>${version.surefire.plugin}</failsafe-plugin.version>
+        <!-- Library name used in native file naming: lib<native.lib.name>.so -->
+        <native.lib.name>postal4j_jni</native.lib.name>
+    </properties>
+
+    <profiles>
+        <profile>
+            <id>it</id>
+            <activation>
+                <property>
+                    <name>performRelease</name>
+                    <value>!true</value>
+                </property>
+            </activation>
+            <modules>
+                <module>integration-tests</module>
+            </modules>
+        </profile>
+    </profiles>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>io.quarkus</groupId>
+                <artifactId>quarkus-bom</artifactId>
+                <version>${quarkus.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>${project.groupId}</groupId>
+                <artifactId>quarkus-libpostal</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>io.quarkus</groupId>
+                    <artifactId>quarkus-maven-plugin</artifactId>
+                    <version>${quarkus.version}</version>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+</project>
